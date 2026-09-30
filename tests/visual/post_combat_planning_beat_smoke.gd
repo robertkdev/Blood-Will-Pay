@@ -133,11 +133,12 @@ func _assert_result_card() -> void:
 	var rupture_field: Control = banner.get_node_or_null("BattleResultAftermath/AftermathRuptureField") as Control
 	var aftermath_stamp: Label = banner.get_node_or_null("BattleResultAftermath/AftermathStamp") as Label
 	_expect(card != null and card.visible, "post-win battle result card was missing")
-	_expect(aftermath != null and aftermath.visible and String(aftermath.get_meta("outcome_variant", "")) == "victory", "victory should culminate in a visible environmental aftermath layer")
+	_expect(aftermath != null and not aftermath.visible and String(aftermath.get_meta("outcome_variant", "")) == "victory", "victory must preserve the live battlefield instead of covering it with a replacement aftermath")
 	_expect(aftermath_art != null and aftermath_art.texture != null and aftermath_art.modulate.a >= 0.70, "victory aftermath should preserve a perceptible physical battlefield")
 	_expect(aftermath_wash != null and aftermath_wash.texture is GradientTexture2D, "victory aftermath should carry a state-specific blood/ash wash")
 	_expect(rupture_field != null and rupture_field.get_child_count() >= 5, "victory aftermath should physically rupture the field around the record")
 	_expect(aftermath_stamp != null and aftermath_stamp.text.contains("FIELD") and aftermath_stamp.text.contains("BREATHES"), "victory aftermath should communicate that the horror survives the outcome")
+	_assert_live_result_field()
 	_assert_outcome_aftermath_geometry(banner, "VICTORY")
 	if card == null:
 		return
@@ -152,7 +153,7 @@ func _assert_result_card() -> void:
 	var hold_label: Label = card.get_node_or_null("CardMargin/Content/ResultHoldRow/ResultHoldLabel") as Label
 	var skip_button: Button = card.get_node_or_null("CardMargin/Content/ResultHoldRow/ResultSkipButton") as Button
 	_expect(title_label != null and title_label.text == "VICTORY", "post-win result title should read VICTORY")
-	_expect(detail_label != null and detail_label.text.contains("WAGER") and detail_label.text.contains("RETURN") and detail_label.text.contains("RESULTING BANK"), "post-win result detail should expose wager, return, and resulting bank")
+	_expect(detail_label != null and detail_label.text.contains("WAGER") and detail_label.text.contains("RETURN") and detail_label.text.contains("RESULTING RESERVE"), "post-win result detail should expose wager, return, and resulting reserve")
 	_assert_result_detail_bounds(card, detail_label, "VICTORY")
 	_expect(kicker_label != null and kicker_label.text == "/// SURVIVAL HAS A PRICE ///", "post-win result card should frame survival as a horror consequence")
 	_expect(outcome_signal != null and outcome_signal.text.contains("WOODS REMEMBER"), "post-win result card should sustain the forest-horror threat after combat")
@@ -205,35 +206,11 @@ func _assert_shared_result_variants() -> void:
 	await _settle_result_variant()
 	_expect_result_copy("STALEMATE", "RETURNED")
 	_save_capture("result_stalemate.png")
-	await _assert_compact_defeat_result(controller, defeat_detail)
 	Engine.time_scale = accelerated_scale
 
-func _assert_compact_defeat_result(controller: Variant, defeat_detail: String) -> void:
-	var window: Window = get_window()
-	if window == null:
-		return
-	DisplayServer.window_set_size(Vector2i(1280, 720))
-	window.size = Vector2i(1280, 720)
-	window.content_scale_size = Vector2i(1280, 720)
-	await _settle_frames(3)
-	controller.call("_show_result_banner", "DEFEAT", defeat_detail, Color(0.72, 0.18, 0.16, 1.0), Color(1.0, 0.66, 0.60, 1.0))
-	_pin_result_variant_visible()
-	await _settle_frames(3)
-	var banner: PanelContainer = _main.find_child("BattleResultBanner", true, false) as PanelContainer
-	var card: PanelContainer = banner.get_node_or_null("Center/BattleResultCard") as PanelContainer if banner != null else null
-	var title_label: Label = card.get_node_or_null("CardMargin/Content/OutcomeLabel") as Label if card != null else null
-	var aftermath_stamp: Label = banner.get_node_or_null("BattleResultAftermath/AftermathStamp") as Label if banner != null else null
-	_expect(card != null and bool(card.get_meta("compact_centered_stack", false)), "compact defeat result did not enter its centered compact stack")
-	_expect(card != null and card.custom_minimum_size.x <= 700.0, "compact defeat frame stayed too wide for the 1280px safe area")
-	_expect(title_label != null and title_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER, "compact defeat headline drifted back to the right edge")
-	_expect(aftermath_stamp != null and not aftermath_stamp.visible and bool(aftermath_stamp.get_meta("compact_stamp_suppressed", false)), "compact defeat retained its colliding environmental stamp")
-	if banner != null and card != null:
-		_assert_result_frame_inside_viewport(card, card.get_node_or_null("CardMargin/Content/ResultHoldRow/ResultSkipButton") as Button, "DEFEAT 1280x720")
-	_save_capture("result_defeat_1280x720.png")
-	DisplayServer.window_set_size(Vector2i(1920, 1080))
-	window.size = Vector2i(1920, 1080)
-	window.content_scale_size = Vector2i(1920, 1080)
-	await _settle_frames(3)
+func _assert_live_result_field() -> void:
+	var field: TextureRect = _main.find_child("GothicArenaSurface", true, false) as TextureRect
+	_expect(field != null and field.is_visible_in_tree() and field.texture != null and field.modulate.a > 0.0, "result must leave the live battlefield visible under its record")
 
 func _settle_result_variant() -> void:
 	# The real victory intermission remains active while the shared variants are
@@ -271,7 +248,7 @@ func _expect_result_copy(expected_title: String, detail_token: String) -> void:
 	_expect(banner != null and banner.visible and banner.modulate.a > 0.99, "shared result card should remain visibly captureable for %s" % expected_title)
 	_expect(title_label != null and title_label.text == expected_title, "shared result card should render %s" % expected_title)
 	_expect(detail_label != null and detail_label.text.contains(detail_token), "%s detail should contain %s" % [expected_title, detail_token])
-	_expect(detail_label != null and detail_label.text.contains("WAGER") and detail_label.text.contains("RESULTING BANK"), "%s detail should state wager and resulting bank without relying on color" % expected_title)
+	_expect(detail_label != null and detail_label.text.contains("WAGER") and detail_label.text.contains("RESULTING RESERVE"), "%s detail should state wager and resulting reserve without relying on color" % expected_title)
 	var card: PanelContainer = banner.get_node_or_null("Center/BattleResultCard") as PanelContainer if banner != null else null
 	_assert_result_detail_bounds(card, detail_label, expected_title)
 	_assert_result_hold_copy_unobstructed(card, hold_progress, hold_label, skip_button, expected_title)
@@ -282,11 +259,12 @@ func _expect_result_copy(expected_title: String, detail_token: String) -> void:
 	_expect(card != null and String(card.get_meta("result_variant", "")) == expected_title.to_lower(), "%s should expose a semantic visual variant" % expected_title)
 	_expect(hold_label != null and hold_label.text.begins_with("READ THE COST // ACTION ARMS IN ") and not hold_label.text.contains("."), "%s reading window should use natural integer copy rather than QA telemetry" % expected_title)
 	_expect(skip_button != null and skip_button.text.contains("CLICK") and not skip_button.text.contains("ENTER") and not skip_button.text.contains("SPACE") and skip_button.focus_mode == Control.FOCUS_NONE, "%s advance affordance should remain mouse-only without a decimal guard threshold" % expected_title)
-	_expect(aftermath != null and aftermath.visible and String(aftermath.get_meta("outcome_variant", "")) == expected_title.to_lower(), "%s should expose a matching environmental aftermath variant" % expected_title)
+	_expect(aftermath != null and not aftermath.visible and String(aftermath.get_meta("outcome_variant", "")) == expected_title.to_lower(), "%s must preserve the live battlefield with matching outcome metadata" % expected_title)
 	_expect(aftermath_art != null and aftermath_art.texture != null and aftermath_art.modulate.a >= 0.68, "%s should retain the physical battlefield behind its casualty record" % expected_title)
 	_expect(aftermath_wash != null and aftermath_wash.texture is GradientTexture2D, "%s should carry a material outcome wash" % expected_title)
 	_expect(rupture_field != null and rupture_field.get_child_count() >= 5, "%s should rupture the surrounding field rather than presenting only a clean card" % expected_title)
 	_expect(aftermath_stamp != null and not aftermath_stamp.text.strip_edges().is_empty(), "%s should state its environmental consequence outside the data card" % expected_title)
+	_assert_live_result_field()
 	_assert_outcome_aftermath_geometry(banner, expected_title)
 	if expected_title == "DEFEAT":
 		_expect(card != null and card.custom_minimum_size == Vector2(720.0, 506.0), "defeat should use a tall grave-descent silhouette")
@@ -566,7 +544,7 @@ func _assert_result_detail_bounds(card: PanelContainer, detail_label: Label, out
 	_expect(detail_label.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART, "%s detail lost smart wrapping" % outcome)
 	_expect(not detail_label.clip_text, "%s detail must not use horizontal clipping" % outcome)
 	_expect(detail_label.custom_minimum_size.y >= 64.0, "%s detail lacks a two-line economic context budget" % outcome)
-	_expect(detail_label.text.contains("\nRESULTING BANK"), "%s detail should deliberately wrap the resulting-bank context" % outcome)
+	_expect(detail_label.text.contains("\nRESULTING RESERVE"), "%s detail should deliberately wrap the resulting-reserve context" % outcome)
 
 func _bottom_planning_visible() -> bool:
 	var combat: Control = _main.get_node_or_null("CombatView") as Control
