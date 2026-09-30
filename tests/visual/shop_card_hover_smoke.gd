@@ -174,7 +174,6 @@ func _first_shop_card_excluding(excluded_instance_id: int) -> ShopCard:
 
 func _hover_card(card: ShopCard) -> void:
 	var center: Vector2 = card.get_global_rect().get_center()
-	Input.warp_mouse(center)
 	var event: InputEventMouseMotion = InputEventMouseMotion.new()
 	event.position = center
 	event.global_position = center
@@ -183,7 +182,6 @@ func _hover_card(card: ShopCard) -> void:
 
 func _move_hover(card: ShopCard) -> void:
 	var position: Vector2 = card.get_global_rect().get_center() + Vector2(20.0, 12.0)
-	Input.warp_mouse(position)
 	var event: InputEventMouseMotion = InputEventMouseMotion.new()
 	event.position = position
 	event.global_position = position
