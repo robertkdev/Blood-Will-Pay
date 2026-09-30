@@ -1,0 +1,341 @@
+{
+  "comments": {
+    "assets/units/kythera.png": "apears magically defended.  i like the character design of a tank thats skinny and doesnt have a tool or armor.  the glifs imply shes magically defended.  face should be the horror part, still a little peaceful.  the dripping eyes is something we can play off of.  dont like the orbs floating, try to keep it just her.",
+    "outputs/art_pipeline/style_validation/goal_rework_2026_07_02/bo/bo_creep_vellum_rework_v3_cutout_rawfieldclean.png": "bad image, pose, artstyle, and doesnt fit in with phase 2 references.",
+    "outputs/art_pipeline/style_validation/goal_rework_2026_07_02/egress/egress_creep_vellum_rework_v3_cutout_rawfieldclean.png": "no good version yet.  he should look exiled, not like the king of a vampire army.  lone wolf weirdo, prays on the weak.  doesnt need to be human, anything goes when you replan this one.",
+    "phase2-concepts/units/creep.png": "artwork is wrong aspect ratio compared to other approved units.",
+    "telegram:message:5549:sha256:23d2b20696004bf2ed8976a5078c13796f8203ec704910c991f9669ff8b82c42": "doesnt look like a horror character",
+    "telegram:message:5560:sha256:6be8965d8b3dad24ce726eb7ef9cb4362af5e50d2ee7e2c96de3fd727eb12b25": "love the color scheme but the art is a bit messy.  this is just a character concept not a big mid action scene.  clean it up.  also need to push on the horror a bit more.  currently has a bit of hero.  also lets change the ability.  marble is a frontliner and we want to give him a crossbow so lets say the ability is to shoot",
+    "telegram:message:5568:sha256:df635b349db3d64c9700618ad28d32dc244fd3d45c25aac2fed9c9b0f525f8bb": "she is kinda a goofy unit but has her place.  she smacks her own teamate into the offense (should smack a tank).  instead of a hook she should have a big paddle.  i think of her as the annoying teamate that sabatages the game by hitting their own team.  but shes the more evil version.  still needs to look horror and needs cut out",
+    "telegram:message:5570:sha256:4edceeb61c431bf9cd59a197e706bea4b7162e919e58757d3136ef5b808341d5": "this is a good direction but is goofy looking instead of scary.  it carries the executioner vibe as well as the huge arms for striker.  he just looks goofy though...",
+    "telegram:message:5574:sha256:c1e6b1743d4c3616aeb82f1235f7e293f341571b5610297dc8db43abb30cffca": "this is the best concept.  gives off heavy metal vibes.  need him to look more horror villian instead of horror hero.  also needs cutout",
+    "telegram:message:5582:sha256:c0fc1f4601e31b3c16ecd04c75e3a06deaaa5f43f4d5574de887c0c55ae65360": "this is my favorite out of what was generated but needs work.  needs cutout, should look more burnt and flame durable.",
+    "telegram:message:5583:sha256:fbbdeae579999a83419089f0d73dba85dfd8dedeb4c29fba849ebccae1956223": "this direction is good just finalize it",
+    "telegram:message:5860:sha256:6571cf47a43efc6bbcffa74eb68b813166bd9bc108a0570a8aaf3e2bc1cb1f84": "i like the goth look but she needs to look more horror villain.  compare her to sable.",
+    "telegram:message:5889:sha256:ab3bfdce175682c9ef234c944d4a0bb1048d3d933520c3c374a2176ae347f34a": "should be a shotgun character since hes a tank frontliner.  be creative with it.  keep it scary and compare him to malachor.",
+    "tools/art/history/bonko/bonko-review-v1.png": "live version is simple and i like that but this one is closer to the horror theme.  i really like the cartoonish energy of the original but still want it in the horror universe as the rest of phase 2",
+    "tools/art/history/caldera/caldera-review-v1.png": "this is bad.  doesnt fit the horror vibe, is super small image compared to phase to baseline, boring character concept.",
+    "tools/art/history/ivara/ivara-review-v1.png": "gun should be a unique long range gun, not a hammer hybrid.  art style is wrong and doesnt fit in with rest of phase 2.  compare to sable as backline approved reference.  she needs to be a horror villian.",
+    "tools/art/history/teller/teller-review-v1.png": "one pistol in each hand.  make the half mask thing look scarier.  compare him to sable and pilfer.",
+    "tools/art/history/velour/velour-review-v1.png": "blessed should have fallen angel vibes.  you made her too clean to fit the horror vibe.  she should look like a villain in a horror movie."
+  },
+  "communication": {
+    "approved_working_concept_count": 11,
+    "phase2_working_concepts": [
+      {
+        "decision": "like",
+        "image_path": "tools/art/history/korath/korath-review-v2.png",
+        "label": "Violet-ivory contained-energy tablet concept",
+        "note": "",
+        "selected_key": "tools/art/history/korath/korath-review-v2.png",
+        "unit": "korath"
+      },
+      {
+        "decision": "like",
+        "image_path": "phase2-concepts/units/veyra.png",
+        "label": "Cocoon Core / Repaired Reapproval Cut",
+        "note": "",
+        "selected_key": "phase2-concepts/units/veyra.png",
+        "unit": "veyra"
+      },
+      {
+        "decision": "like",
+        "image_path": "assets/concepts/phase3_redesign/mara/mara_possession_tableau_working_direction.png",
+        "label": "Mara possession tableau",
+        "note": "",
+        "selected_key": "assets/concepts/phase3_redesign/mara/mara_possession_tableau_working_direction.png",
+        "unit": "mara"
+      },
+      {
+        "decision": "like",
+        "image_path": "tools/art/history/pilfer/pilfer-review-v1.png",
+        "label": "Feral transfusion assassin",
+        "note": "",
+        "selected_key": "tools/art/history/pilfer/pilfer-review-v1.png",
+        "unit": "pilfer"
+      },
+      {
+        "decision": "like",
+        "image_path": "phase2-concepts/units/nyxa.png",
+        "label": "Board-Era Revision",
+        "note": "",
+        "selected_key": "phase2-concepts/units/nyxa.png",
+        "unit": "nyxa"
+      },
+      {
+        "decision": "maybe",
+        "image_path": "phase2-concepts/units/creep.png",
+        "label": "Initial Calibration",
+        "note": "artwork is wrong aspect ratio compared to other approved units.",
+        "selected_key": "phase2-concepts/units/creep.png",
+        "unit": "creep"
+      },
+      {
+        "decision": "like",
+        "image_path": "phase2-concepts/units/knoll.png",
+        "label": "Foreclosure Press",
+        "note": "",
+        "selected_key": "phase2-concepts/units/knoll.png",
+        "unit": "knoll"
+      },
+      {
+        "decision": "like",
+        "image_path": "tools/art/history/quillith/quillith-review-v1-qylith-cocoon.png",
+        "label": "Qylith floating cocoon-monstrosity",
+        "note": "",
+        "selected_key": "tools/art/history/quillith/quillith-review-v1-qylith-cocoon.png",
+        "unit": "quillith"
+      },
+      {
+        "decision": "like",
+        "image_path": "tools/art/history/kett/kett-review-v2.png",
+        "label": "Piston gauntlet and bone muzzle",
+        "note": "",
+        "selected_key": "tools/art/history/kett/kett-review-v2.png",
+        "unit": "kett"
+      },
+      {
+        "decision": "like",
+        "image_path": "phase2-concepts/versions/luna/p2-06.png",
+        "label": "Kaleidoscope Horror — Ominous Smile",
+        "note": "",
+        "selected_key": "phase2-concepts/versions/luna/p2-06.png",
+        "unit": "luna"
+      },
+      {
+        "decision": "like",
+        "image_path": "phase2-concepts/units/malachor.png",
+        "label": "Living Siege Cage",
+        "note": "",
+        "selected_key": "phase2-concepts/units/malachor.png",
+        "unit": "malachor"
+      },
+      {
+        "decision": "like",
+        "image_path": "tools/art/history/sable/sable-review-v8.png",
+        "label": "Heavy-metal pass (corrected sleeves)",
+        "note": "",
+        "selected_key": "tools/art/history/sable/sable-review-v8.png",
+        "unit": "sable"
+      }
+    ],
+    "purpose": "Shared human-agent review state. Working concepts are the versions to use for current downstream asset work.",
+    "working_concept_count": 12
+  },
+  "decisions": {
+    "assets/concepts/phase3_redesign/mara/mara_possession_tableau_working_direction.png": "like",
+    "ivara.png": "cut",
+    "kythera.png": "maybe",
+    "outputs/art_pipeline/style_validation/goal_rework_2026_07_02/bo/bo_creep_vellum_rework_v3_cutout_rawfieldclean.png": "cut",
+    "outputs/art_pipeline/style_validation/goal_rework_2026_07_02/egress/egress_creep_vellum_rework_v3_cutout_rawfieldclean.png": "cut",
+    "outputs/art_pipeline/style_validation/goal_rework_2026_07_02/grint/grint_creep_vellum_rework_v2_cutout_rawfieldclean.png": "maybe",
+    "outputs/art_pipeline/style_validation/goal_rework_2026_07_02/vykos/vykos_creep_vellum_rework_v3_cutout_rawfieldclean.png": "like",
+    "phase2-concepts/units/creep.png": "maybe",
+    "phase2-concepts/units/knoll.png": "like",
+    "phase2-concepts/units/malachor.png": "like",
+    "phase2-concepts/units/nyxa.png": "like",
+    "phase2-concepts/units/pilfer.png": "like",
+    "phase2-concepts/units/veyra.png": "like",
+    "phase2-concepts/versions/luna/p2-06.png": "like",
+    "repo.png": "like",
+    "telegram:message:5547:sha256:0435a38bf4a80a34977caca2de011f67912e716ef1396a29d861325578cfb758": "maybe",
+    "telegram:message:5549:sha256:23d2b20696004bf2ed8976a5078c13796f8203ec704910c991f9669ff8b82c42": "maybe",
+    "telegram:message:5559:sha256:f43a1e94076360fedf86ca3ce696b845caacb332fffdf897cbd2f84c7af3a6ca": "like",
+    "telegram:message:5560:sha256:6be8965d8b3dad24ce726eb7ef9cb4362af5e50d2ee7e2c96de3fd727eb12b25": "maybe",
+    "telegram:message:5568:sha256:df635b349db3d64c9700618ad28d32dc244fd3d45c25aac2fed9c9b0f525f8bb": "maybe",
+    "telegram:message:5570:sha256:4edceeb61c431bf9cd59a197e706bea4b7162e919e58757d3136ef5b808341d5": "maybe",
+    "telegram:message:5574:sha256:c1e6b1743d4c3616aeb82f1235f7e293f341571b5610297dc8db43abb30cffca": "maybe",
+    "telegram:message:5575:sha256:c9397e0ef2ee807cca9d24bc045867286607dccefb8cd859b1047e4c1e2f6720": "cut",
+    "telegram:message:5582:sha256:c0fc1f4601e31b3c16ecd04c75e3a06deaaa5f43f4d5574de887c0c55ae65360": "maybe",
+    "telegram:message:5583:sha256:fbbdeae579999a83419089f0d73dba85dfd8dedeb4c29fba849ebccae1956223": "maybe",
+    "telegram:message:5860:sha256:6571cf47a43efc6bbcffa74eb68b813166bd9bc108a0570a8aaf3e2bc1cb1f84": "maybe",
+    "telegram:message:5889:sha256:ab3bfdce175682c9ef234c944d4a0bb1048d3d933520c3c374a2176ae347f34a": "cut",
+    "telegram:message:5892:sha256:dea74371ad6ae13c341c3611c5755844628ddfb54ab0742a6ef198232a0950a4": "like",
+    "telegram:message:5897:sha256:2fd352ee44e5ae12aad4021d2b75668d5c1f44bb5f66487f3ebaff11dd01f32b": "like",
+    "tools/art/history/berebell/berebell-review-v1.png": "like",
+    "tools/art/history/bonko/bonko-review-v1.png": "maybe",
+    "tools/art/history/brute/brute-review-v1.png": "like",
+    "tools/art/history/caldera/caldera-review-v1.png": "cut",
+    "tools/art/history/hexeon/hexeon-review-v1.png": "like",
+    "tools/art/history/ivara/ivara-review-v1.png": "cut",
+    "tools/art/history/kett/kett-review-v2.png": "like",
+    "tools/art/history/korath/korath-review-v2.png": "like",
+    "tools/art/history/mortem/mortem-review-v1.png": "like",
+    "tools/art/history/pilfer/pilfer-review-v1.png": "like",
+    "tools/art/history/quillith/quillith-review-v1-qylith-cocoon.png": "like",
+    "tools/art/history/sable/sable-review-v8.png": "like",
+    "tools/art/history/teller/teller-review-v1.png": "maybe",
+    "tools/art/history/velour/velour-review-v1.png": "maybe",
+    "totem.png": "like"
+  },
+  "defaults": {
+    "axiom": "telegram:axiom:5549:23d2b2069600",
+    "bastionne": "telegram:bastionne:5559:f43a1e940763",
+    "berebell": "tools/art/history/berebell/berebell-review-v1.png",
+    "bo": "outputs/art_pipeline/style_validation/goal_rework_2026_07_02/bo/bo_creep_vellum_rework_v3_cutout_rawfieldclean.png",
+    "bonko": "tools/art/history/bonko/bonko-review-v1.png",
+    "brute": "tools/art/history/brute/brute-review-v1.png",
+    "caldera": "tools/art/history/caldera/caldera-review-v1.png",
+    "cinder": "telegram:cinder:5582:c0fc1f4601e3",
+    "creep": "phase2-concepts/units/creep.png",
+    "draxelle": "telegram:draxelle:5574:c1e6b1743d4c",
+    "egress": "outputs/art_pipeline/style_validation/goal_rework_2026_07_02/egress/egress_creep_vellum_rework_v3_cutout_rawfieldclean.png",
+    "grint": "outputs/art_pipeline/style_validation/goal_rework_2026_07_02/grint/grint_creep_vellum_rework_v2_cutout_rawfieldclean.png",
+    "hexeon": "tools/art/history/hexeon/hexeon-review-v1.png",
+    "ivara": "tools/art/history/ivara/ivara-review-v1.png",
+    "juno_vale": "telegram:juno_vale:5547:0435a38bf4a8",
+    "kett": "tools/art/history/kett/kett-review-v2.png",
+    "knoll": "phase2-concepts/units/knoll.png",
+    "korath": "tools/art/history/korath/korath-review-v2.png",
+    "kythera": "assets/units/kythera.png",
+    "luna": "phase2-concepts/versions/luna/p2-06.png",
+    "malachor": "phase2-concepts/units/malachor.png",
+    "mara": "canonical:mara",
+    "marble": "telegram:marble:5560:6be8965d8b3d",
+    "miri": "telegram:miri:5568:df635b349db3",
+    "morrak": "telegram:morrak:5570:4edceeb61c43",
+    "mortem": "tools/art/history/mortem/mortem-review-v1.png",
+    "noxley": "telegram:noxley:5583:fbbdeae57999",
+    "nyxa": "phase2-concepts/units/nyxa.png",
+    "paisley": "telegram:paisley:5860:6571cf47a43e",
+    "pilfer": "tools/art/history/pilfer/pilfer-review-v1.png",
+    "prisma": "telegram:prisma:5565:7afebe95bdfd",
+    "quillith": "tools/art/history/quillith/quillith-review-v1-qylith-cocoon.png",
+    "rooket": "telegram:rooket:5889:ab3bfdce1756",
+    "sable": "tools/art/history/sable/sable-review-v8.png",
+    "sari": "telegram:sari:5892:dea74371ad6a",
+    "teller": "tools/art/history/teller/teller-review-v1.png",
+    "totem": "assets/units/totem.png",
+    "velour": "tools/art/history/velour/velour-review-v1.png",
+    "veyra": "phase2-concepts/units/veyra.png",
+    "volt": "telegram:volt:5897:2fd352ee44e5",
+    "vykos": "outputs/art_pipeline/style_validation/goal_rework_2026_07_02/vykos/vykos_creep_vellum_rework_v3_cutout_rawfieldclean.png"
+  },
+  "migration": {
+    "legacy_conflicts": [
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      },
+      {
+        "browser_value": "like",
+        "durable_value": "maybe",
+        "key": "phase2-concepts/units/creep.png",
+        "section": "decisions"
+      }
+    ],
+    "legacy_imported_at": "2026-08-03T22:47:38.328Z"
+  },
+  "pins": [
+    "tools/art/history/pilfer/pilfer-review-v1.png",
+    "tools/art/history/sable/sable-review-v8.png",
+    "phase2-concepts/versions/luna/p2-06.png",
+    "assets/concepts/phase3_redesign/mara/mara_possession_tableau_working_direction.png"
+  ],
+  "project": "blood-will-pay",
+  "revision": 1275,
+  "schema_version": 1,
+  "selection": {
+    "active_item_key": "phase2-concepts/units/creep.png",
+    "preview_preferred_keys": {
+      "creep": "phase2-concepts/units/creep.png",
+      "kett": "tools/art/history/kett/kett-review-v2.png",
+      "knoll": "phase2-concepts/units/knoll.png",
+      "korath": "tools/art/history/korath/korath-review-v2.png",
+      "luna": "phase2-concepts/versions/luna/p2-06.png",
+      "malachor": "phase2-concepts/units/malachor.png",
+      "mara": "assets/concepts/phase3_redesign/mara/mara_possession_tableau_working_direction.png",
+      "nyxa": "phase2-concepts/units/nyxa.png",
+      "pilfer": "tools/art/history/pilfer/pilfer-review-v1.png",
+      "quillith": "tools/art/history/quillith/quillith-review-v1-qylith-cocoon.png",
+      "sable": "tools/art/history/sable/sable-review-v8.png",
+      "veyra": "phase2-concepts/units/veyra.png"
+    }
+  },
+  "ui": {
+    "approach_filter": "all",
+    "cost_filter": "all",
+    "filter": "all",
+    "goal_filter": "all",
+    "query": "sable",
+    "review_set": "all",
+    "role_filter": "all",
+    "tile_size": 260,
+    "trait_filter": "all"
+  },
+  "updated_at": "2026-08-13T19:44:35.409413Z"
+}
