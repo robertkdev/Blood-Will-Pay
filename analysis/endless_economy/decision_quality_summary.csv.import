@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dvxrm1rmm5on3"
+
+[deps]
+
+files=["res://analysis/endless_economy/decision_quality_summary.full.translation", "res://analysis/endless_economy/decision_quality_summary.plausible.translation", "res://analysis/endless_economy/decision_quality_summary.selective.translation", "res://analysis/endless_economy/decision_quality_summary.buy.translation", "res://analysis/endless_economy/decision_quality_summary.selective.translation", "res://analysis/endless_economy/decision_quality_summary.five.translation", "res://analysis/endless_economy/decision_quality_summary.five.translation", "res://analysis/endless_economy/decision_quality_summary.five.translation", "res://analysis/endless_economy/decision_quality_summary.minimum.translation", "res://analysis/endless_economy/decision_quality_summary.premium.translation", "res://analysis/endless_economy/decision_quality_summary.passes.translation", "res://analysis/endless_economy/decision_quality_summary.gate.translation", "res://analysis/endless_economy/decision_quality_summary.gate.translation", "res://analysis/endless_economy/decision_quality_summary.gate.translation", "res://analysis/endless_economy/decision_quality_summary.gate.translation", "res://analysis/endless_economy/decision_quality_summary.gate.translation"]
+
+source_file="res://analysis/endless_economy/decision_quality_summary.csv"
+dest_files=["res://analysis/endless_economy/decision_quality_summary.full.translation", "res://analysis/endless_economy/decision_quality_summary.plausible.translation", "res://analysis/endless_economy/decision_quality_summary.selective.translation", "res://analysis/endless_economy/decision_quality_summary.buy.translation", "res://analysis/endless_economy/decision_quality_summary.selective.translation", "res://analysis/endless_economy/decision_quality_summary.five.translation", "res://analysis/endless_economy/decision_quality_summary.five.translation", "res://analysis/endless_economy/decision_quality_summary.five.translation", "res://analysis/endless_economy/decision_quality_summary.minimum.translation", "res://analysis/endless_economy/decision_quality_summary.premium.translation", "res://analysis/endless_economy/decision_quality_summary.passes.translation", "res://analysis/endless_economy/decision_quality_summary.gate.translation", "res://analysis/endless_economy/decision_quality_summary.gate.translation", "res://analysis/endless_economy/decision_quality_summary.gate.translation", "res://analysis/endless_economy/decision_quality_summary.gate.translation", "res://analysis/endless_economy/decision_quality_summary.gate.translation"]
+
+[params]
+
+compress=true
+delimiter=0

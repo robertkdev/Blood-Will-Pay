@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://conyvb6pe40d2"
+
+[deps]
+
+files=["res://analysis/endless_economy/unit_market_scenarios.market.translation", "res://analysis/endless_economy/unit_market_scenarios.stake.translation", "res://analysis/endless_economy/unit_market_scenarios.standard.translation", "res://analysis/endless_economy/unit_market_scenarios.premium.translation", "res://analysis/endless_economy/unit_market_scenarios.standard.translation", "res://analysis/endless_economy/unit_market_scenarios.premium.translation", "res://analysis/endless_economy/unit_market_scenarios.effective.translation", "res://analysis/endless_economy/unit_market_scenarios.one.translation", "res://analysis/endless_economy/unit_market_scenarios.two.translation", "res://analysis/endless_economy/unit_market_scenarios.three.translation", "res://analysis/endless_economy/unit_market_scenarios.four.translation", "res://analysis/endless_economy/unit_market_scenarios.five.translation", "res://analysis/endless_economy/unit_market_scenarios.current.translation", "res://analysis/endless_economy/unit_market_scenarios.reroll.translation", "res://analysis/endless_economy/unit_market_scenarios.xp.translation", "res://analysis/endless_economy/unit_market_scenarios.expected.translation", "res://analysis/endless_economy/unit_market_scenarios.five.translation", "res://analysis/endless_economy/unit_market_scenarios.reroll.translation", "res://analysis/endless_economy/unit_market_scenarios.expected.translation"]
+
+source_file="res://analysis/endless_economy/unit_market_scenarios.csv"
+dest_files=["res://analysis/endless_economy/unit_market_scenarios.market.translation", "res://analysis/endless_economy/unit_market_scenarios.stake.translation", "res://analysis/endless_economy/unit_market_scenarios.standard.translation", "res://analysis/endless_economy/unit_market_scenarios.premium.translation", "res://analysis/endless_economy/unit_market_scenarios.standard.translation", "res://analysis/endless_economy/unit_market_scenarios.premium.translation", "res://analysis/endless_economy/unit_market_scenarios.effective.translation", "res://analysis/endless_economy/unit_market_scenarios.one.translation", "res://analysis/endless_economy/unit_market_scenarios.two.translation", "res://analysis/endless_economy/unit_market_scenarios.three.translation", "res://analysis/endless_economy/unit_market_scenarios.four.translation", "res://analysis/endless_economy/unit_market_scenarios.five.translation", "res://analysis/endless_economy/unit_market_scenarios.current.translation", "res://analysis/endless_economy/unit_market_scenarios.reroll.translation", "res://analysis/endless_economy/unit_market_scenarios.xp.translation", "res://analysis/endless_economy/unit_market_scenarios.expected.translation", "res://analysis/endless_economy/unit_market_scenarios.five.translation", "res://analysis/endless_economy/unit_market_scenarios.reroll.translation", "res://analysis/endless_economy/unit_market_scenarios.expected.translation"]
+
+[params]
+
+compress=true
+delimiter=0

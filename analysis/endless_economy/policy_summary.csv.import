@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://j5jc55avc5c3"
+
+[deps]
+
+files=["res://analysis/endless_economy/policy_summary.shops.translation", "res://analysis/endless_economy/policy_summary.stake.translation", "res://analysis/endless_economy/policy_summary.package.translation", "res://analysis/endless_economy/policy_summary.policy.translation", "res://analysis/endless_economy/policy_summary.mean.translation", "res://analysis/endless_economy/policy_summary.mean.translation", "res://analysis/endless_economy/policy_summary.median.translation"]
+
+source_file="res://analysis/endless_economy/policy_summary.csv"
+dest_files=["res://analysis/endless_economy/policy_summary.shops.translation", "res://analysis/endless_economy/policy_summary.stake.translation", "res://analysis/endless_economy/policy_summary.package.translation", "res://analysis/endless_economy/policy_summary.policy.translation", "res://analysis/endless_economy/policy_summary.mean.translation", "res://analysis/endless_economy/policy_summary.mean.translation", "res://analysis/endless_economy/policy_summary.median.translation"]
+
+[params]
+
+compress=true
+delimiter=0

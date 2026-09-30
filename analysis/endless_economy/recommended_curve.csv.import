@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ce5n66ofpwgx3"
+
+[deps]
+
+files=["res://analysis/endless_economy/recommended_curve.reference.translation", "res://analysis/endless_economy/recommended_curve.enemy.translation", "res://analysis/endless_economy/recommended_curve.average.translation", "res://analysis/endless_economy/recommended_curve.required.translation", "res://analysis/endless_economy/recommended_curve.incremental.translation", "res://analysis/endless_economy/recommended_curve.standard.translation", "res://analysis/endless_economy/recommended_curve.bold.translation", "res://analysis/endless_economy/recommended_curve.reroll.translation", "res://analysis/endless_economy/recommended_curve.xp.translation", "res://analysis/endless_economy/recommended_curve.donor.translation", "res://analysis/endless_economy/recommended_curve.target.translation", "res://analysis/endless_economy/recommended_curve.gross.translation", "res://analysis/endless_economy/recommended_curve.payout.translation"]
+
+source_file="res://analysis/endless_economy/recommended_curve.csv"
+dest_files=["res://analysis/endless_economy/recommended_curve.reference.translation", "res://analysis/endless_economy/recommended_curve.enemy.translation", "res://analysis/endless_economy/recommended_curve.average.translation", "res://analysis/endless_economy/recommended_curve.required.translation", "res://analysis/endless_economy/recommended_curve.incremental.translation", "res://analysis/endless_economy/recommended_curve.standard.translation", "res://analysis/endless_economy/recommended_curve.bold.translation", "res://analysis/endless_economy/recommended_curve.reroll.translation", "res://analysis/endless_economy/recommended_curve.xp.translation", "res://analysis/endless_economy/recommended_curve.donor.translation", "res://analysis/endless_economy/recommended_curve.target.translation", "res://analysis/endless_economy/recommended_curve.gross.translation", "res://analysis/endless_economy/recommended_curve.payout.translation"]
+
+[params]
+
+compress=true
+delimiter=0
