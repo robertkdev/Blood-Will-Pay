@@ -2535,6 +2535,8 @@ func _queue_active_run_save() -> void:
 	save_timer.start(0.0)
 
 func _save_active_run_after_first_draw() -> void:
+	if is_instance_valid(_active_run_save_timer):
+		_active_run_save_timer.queue_free()
 	_active_run_save_timer = null
 	if _teardown_done or not is_instance_valid(parent) or parent.is_queued_for_deletion():
 		_active_run_save_pending = false

@@ -16,17 +16,38 @@ func _ready() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
-	var probe := SaveSchedulerProbe.new()
+	var probe: SaveSchedulerProbe = SaveSchedulerProbe.new()
 	probe.parent = self
-	probe._active_run_save_pending = true
-	probe.call("_save_active_run_after_first_draw")
-	await get_tree().process_frame
-	_expect(probe.save_calls == 0, "active-run save must not preempt the first reroll result frame")
-	_expect(probe._active_run_save_pending, "save must remain coalesced during the first frame")
-	await get_tree().process_frame
-	_expect(probe.save_calls == 1, "active-run save must run by the second process frame")
-	_expect(not probe._active_run_save_pending, "scheduler must clear pending after its bounded save")
+	probe.manager = CombatManager.new()
+	probe.manager.player_team = [Unit.new()]
+	var previous_phase: GameState.GamePhase = GameState.phase as GameState.GamePhase
+	GameState.set_phase(GameState.GamePhase.PREVIEW)
+	for cycle: int in range(3):
+		probe.call("_queue_active_run_save")
+		probe.call("_queue_active_run_save")
+		_expect(_timer_count() == 1, "repeated requests must coalesce into one owned timer")
+		_expect(probe.save_calls == cycle, "queueing must not save synchronously")
+		await get_tree().process_frame
+		_expect(probe.save_calls == cycle, "active-run save must not preempt the first reroll result frame")
+		_expect(probe._active_run_save_pending, "save must remain coalesced during the first frame")
+		var deadline: int = Time.get_ticks_msec() + 1500
+		while probe.save_calls == cycle and Time.get_ticks_msec() < deadline:
+			await get_tree().process_frame
+		_expect(probe.save_calls == cycle + 1, "queued save must complete once within its bounded delay")
+		_expect(not probe._active_run_save_pending, "completed save must clear its pending flag")
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_expect(_timer_count() == 0, "completed save must release its timer instead of accumulating scene children")
+	GameState.set_phase(previous_phase)
+	probe.manager.free()
 	_finish()
+
+func _timer_count() -> int:
+	var count: int = 0
+	for child: Node in get_children():
+		if child is Timer:
+			count += 1
+	return count
 
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
