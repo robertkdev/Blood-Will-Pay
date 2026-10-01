@@ -1,14 +1,14 @@
 # Wager and action production transfer — 2026-09-27
 
-The reference-inspired planning screen had a dense repeated wager quote, an unlabeled all-in control, and a flat red primary action. The composed dock now has a header/reserve, one selected amount, native minus/plus buttons, the existing slider and All In callback, and separate outcome rows at all supported UI scales. Outcome numbers remain projected reserves from EconomyUI, not new payout calculations. The primary Button uses the existing isolated crimson texture and emblem; no image contains the complete UI.
+The reference-inspired planning screen had a dense repeated wager quote, an unlabeled all-in control, and a flat red primary action. The composed dock now has a header/reserve, one selected amount, native minus/plus buttons, the existing slider and All In callback, and separate outcome rows in the authored fullscreen composition. Outcome numbers remain projected reserves from EconomyUI, not new payout calculations. The primary Button uses the existing isolated crimson texture and emblem; no image contains the complete UI.
 
-The design target is fullscreen 1920×1080. The existing 100%, 125%, and 150% UI settings remain supported. Start Battle retains its existing mouse-only activation contract. Keyboard arrows adjust the focused wager slider, with a native transparent focus panel; the slider does not expose a focus StyleBox slot. Countdown locks both the slider and All In. The opening wager and combat escrow rules are unchanged.
+The sole authored acceptance target is fullscreen 1920×1080. There is no interface-scale setting or resize acceptance; `UserSettings` pins `content_scale_factor` to `1.0`. The [fullscreen UI finish](fullscreen-ui-finish-2026-09-27.md) records the removal of scale-driven composition and acceptance passes. Start Battle retains its existing mouse-only activation contract. Keyboard arrows adjust the focused wager slider, with a native transparent focus panel; the slider does not expose a focus StyleBox slot. Countdown locks both the slider and All In. The opening wager and combat escrow rules are unchanged.
 
 ## Verification
 
-- `tests/visual/GameplayArtDirectionReview.tscn`: complete real Main scene, sparse/populated states, three UI scales, repeated layout stability, real pointer increment/decrement/all-in, keyboard adjustment, focus/armed/pressed/countdown captures, and live combat advancement.
+- `tests/visual/GameplayArtDirectionReview.tscn`: complete real Main scene at fullscreen 1920×1080, sparse/populated states, repeated layout stability, real pointer increment/decrement/all-in, keyboard adjustment, focus/armed/pressed/countdown captures, and live combat advancement.
 - `tests/visual/BettingEconomySmoke.tscn`: real opener → victory → shop → maximum wager → locked combat; exact stake/payout invariants and post-victory layout stability.
-- `tests/visual/CompactViewportVisualAuditSmoke.tscn`: preserved compact/fullscreen settings, visible native reserve and outcome information, physical text size, and unit-detail rail containment.
+- `tests/visual/CompositionLayoutSmoke.tscn`: fullscreen deployment, bench, shop, wager and action containment, visible native reserve/outcome rows, and repeated layout stability. Earlier compact/resize verification is retired and must not be rerun as acceptance.
 - `tests/visual/UIThemeSmoke.tscn`: affected presentation and opening-state explanations. Assertions no longer require the old flat action material or duplicated visible prose. Images determine aesthetic acceptance.
 
 ## What transferred from the capability work
