@@ -19,7 +19,7 @@ func _ready() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
-	DisplayServer.window_set_size(Vector2i(1600, 900))
+	DisplayServer.window_set_size(Vector2i(1920, 1080))
 	var view: Control = COMBAT_VIEW_SCENE.instantiate() as Control
 	add_child(view)
 	await _settle(0.35)
