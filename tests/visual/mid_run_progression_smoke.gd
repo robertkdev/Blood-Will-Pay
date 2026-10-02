@@ -3,6 +3,7 @@ extends "res://tests/visual/first_shop_choice_quality_smoke.gd"
 const MID_RUN_SMOKE_NAME: String = "MidRunProgressionSmoke"
 const STARTER_ID: String = "bonko"
 const MID_RUN_FIRST_FIGHT_TIMEOUT: float = 30.0
+const MID_RUN_COMBAT_ENTRY_TIMEOUT: float = 3.0
 const MID_RUN_ROUND_TIMEOUT: float = 90.0
 const MID_RUN_HEARTBEAT_SECONDS: float = 10.0
 const MAX_DEPLOY_ATTEMPTS: int = 10
@@ -203,7 +204,25 @@ func _play_planned_round(plan: Dictionary) -> bool:
 
 	_set_planning_timer_safe()
 	print("%s: %s battle start request phase=%d timer=%.2f" % [MID_RUN_SMOKE_NAME, label, int(GameState.phase), _planning_time_left()])
+	# Subscribe before the click so even a fight that resolves during click settling
+	# has an observed combat entry. PREVIEW alone also describes the queued countdown.
+	var combat_entry_seen: Array[bool] = [false]
+	var combat_entry_callback: Callable = func(_previous: int, next: int) -> void:
+		if next == GameState.GamePhase.COMBAT:
+			combat_entry_seen[0] = true
+	GameState.phase_changed.connect(combat_entry_callback)
 	await _press_continue(false, "%s battle" % label)
+	var combat_entered: bool = await _wait_for_mid_run_combat_entry(combat_entry_seen, MID_RUN_COMBAT_ENTRY_TIMEOUT)
+	if GameState.phase_changed.is_connected(combat_entry_callback):
+		GameState.phase_changed.disconnect(combat_entry_callback)
+	result["combat_entered"] = combat_entered
+	_expect(combat_entered, "%s Start Battle did not enter combat: %s" % [label, JSON.stringify(_combat_snapshot())])
+	if not combat_entered:
+		result["resolved"] = false
+		result["fight_result"] = "start_not_entered"
+		result["combat_snapshot"] = _combat_snapshot()
+		_record_round_result(result, failure_start, shop_error_start)
+		return false
 	print("%s: %s battle wait begin phase=%d combat_active=%s" % [MID_RUN_SMOKE_NAME, label, int(GameState.phase), str(bool(Economy.combat_active))])
 	var resolved: bool = await _wait_for_preview_or_loss(MID_RUN_ROUND_TIMEOUT)
 	var fight_result: String = _second_fight_result(resolved)
@@ -219,6 +238,7 @@ func _play_planned_round(plan: Dictionary) -> bool:
 	result["advanced"] = advanced
 	_expect(resolved, "%s did not resolve" % label)
 	_expect(fight_result == "shop", "%s should win and return to shop, got %s" % [label, fight_result])
+	_expect(advanced, "%s resolved battle should advance chapter %d round %d, got chapter %d round %d" % [label, chapter_before, stage_before, chapter_after, stage_after])
 	if min_chapter_after > 0:
 		_expect(chapter_after >= min_chapter_after, "%s should reach chapter >= %d, got chapter %d stage %d" % [label, min_chapter_after, chapter_after, stage_after])
 	if min_stage_after > 0:
@@ -461,6 +481,16 @@ func _deploy_all_bench_units() -> int:
 		else:
 			break
 	return deployed_count
+
+func _wait_for_mid_run_combat_entry(combat_entry_seen: Array[bool], timeout_seconds: float) -> bool:
+	var deadline: int = Time.get_ticks_msec() + int(timeout_seconds * 1000.0)
+	while Time.get_ticks_msec() < deadline:
+		if combat_entry_seen[0] or GameState.phase == GameState.GamePhase.COMBAT or bool(Economy.combat_active):
+			return true
+		if get_tree().root.get_node_or_null("LossOverlayLayer") != null:
+			return false
+		await get_tree().process_frame
+	return combat_entry_seen[0]
 
 func _wait_for_preview_or_loss(timeout_seconds: float) -> bool:
 	var deadline: int = Time.get_ticks_msec() + int(timeout_seconds * 1000.0)
